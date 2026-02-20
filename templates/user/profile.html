@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Мой профиль - Кулинарная книга{% endblock %}
+
+{% block content %}
+<div class="profile-header">
+    <h1><i class="fas fa-user"></i> Профиль пользователя</h1>
+    <p>Имя пользователя: <strong>{{ user.username }}</strong></p>
+    <p>Дата регистрации: {{ user.created_at.strftime('%d.%m.%Y') }}</p>
+</div>
+
+<div class="profile-section">
+    <h2><i class="fas fa-heart"></i> Избранные рецепты</h2>
+    
+    {% if favorites %}
+    <div class="favorites-grid">
+        {% for item in favorites %}
+        <div class="favorite-card">
+            <div class="favorite-info">
+                <h3><a href="/recipe/{{ item.recipe.id }}">{{ item.recipe.title }}</a></h3>
+                <p>Добавлено: {{ item.favorite.added_at.strftime('%d.%m.%Y') }}</p>
+                
+                {% if item.favorite.notes %}
+                <p class="favorite-notes"><i class="fas fa-sticky-note"></i> {{ item.favorite.notes }}</p>
+                {% endif %}
+                
+                <div class="favorite-rating">
+                    <form action="/user/favorites/rate/{{ item.recipe.id }}" method="post">
+                        <label>Оценка:</label>
+                        <select name="rating" onchange="this.form.submit()">
+                            <option value="">Нет</option>
+                            {% for i in range(1, 6) %}
+                            <option value="{{ i }}" {% if item.favorite.rating == i %}selected{% endif %}>{{ i }} ★</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </div>
+            </div>
+            <div class="favorite-actions">
+                <form action="/user/favorites/remove/{{ item.recipe.id }}" method="post">
+                    <button type="submit" class="btn btn-danger btn-small">
+                        <i class="fas fa-trash"></i> Удалить
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> У вас пока нет избранных рецептов. 
+        <a href="/">Перейти к рецептам</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="profile-section">
+    <h2><i class="fas fa-chart-bar"></i> Статистика</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ favorites|length }}</div>
+            <div class="stat-label">Избранных рецептов</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ favorites|selectattr('favorite.rating')|list|length }}</div>
+            <div class="stat-label">Оцененных рецептов</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

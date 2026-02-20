@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.title }} - Кулинарная книга{% endblock %}
+
+{% block content %}
+<div class="recipe-detail">
+    <div class="recipe-header">
+        <div>
+            <h1>{{ recipe.title }}</h1>
+            <div class="recipe-meta">
+                <span><i class="far fa-clock"></i> {{ recipe.cooking_time }} минут</span>
+                <span><i class="fas fa-signal"></i> {{ recipe.difficulty }}</span>
+                <span><i class="far fa-eye"></i> {{ recipe.views }} просмотров</span>
+                {% if recipe.category %}
+                <span><i class="fas fa-tag"></i> {{ recipe.category.name }}</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="recipe-actions">
+            <form action="/user/favorites/add" method="post" style="display: inline;">
+                <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+                <button type="submit" class="btn {% if is_favorite %}btn-danger{% else %}btn-favorite{% endif %}">
+                    <i class="{% if is_favorite %}fas{% else %}far{% endif %} fa-heart"></i>
+                    {% if is_favorite %}В избранном{% else %}В избранное{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% if recipe.image_url %}
+    <div class="recipe-full-image">
+        <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}">
+    </div>
+    {% endif %}
+
+    <div class="recipe-description-full">
+        <p>{{ recipe.description }}</p>
+    </div>
+
+    <div class="recipe-section">
+        <h2><i class="fas fa-shopping-basket"></i> Ингредиенты</h2>
+        <ul class="ingredients-list">
+            {% for ingredient in recipe.ingredients.split('\n') %}
+            <li>{{ ingredient }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="recipe-section">
+        <h2><i class="fas fa-utensils"></i> Инструкция по приготовлению</h2>
+        <ol class="instructions-list">
+            {% for step in recipe.instructions.split('\n') %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    {% if user_rating %}
+    <div class="recipe-section">
+        <h2><i class="fas fa-star"></i> Ваша оценка</h2>
+        <div class="user-rating">
+            {% for i in range(1, 6) %}
+            <span class="star {% if i <= user_rating %}filled{% endif %}">★</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if similar_recipes %}
+    <div class="recipe-section">
+        <h2>Похожие рецепты</h2>
+        <div class="similar-recipes">
+            {% for similar in similar_recipes %}
+            <div class="similar-recipe-card">
+                <h4><a href="/recipe/{{ similar.id }}">{{ similar.title }}</a></h4>
+                <span class="recipe-time">{{ similar.cooking_time }} мин</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

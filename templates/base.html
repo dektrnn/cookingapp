@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Кулинарная книга{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <a href="/">
+                    <i class="fas fa-utensils"></i> Кулинарная книга
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="/"><i class="fas fa-home"></i> Главная</a>
+                <a href="/recipes/search"><i class="fas fa-search"></i> Поиск</a>
+                <a href="/user/profile"><i class="fas fa-user"></i> Мои рецепты</a>
+                <a href="/admin/dashboard"><i class="fas fa-cog"></i> Управление</a>
+            </div>
+            <div class="search-bar">
+                <form action="/recipes/search" method="get">
+                    <input type="text" name="q" placeholder="Поиск рецептов..." class="search-input">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Кулинарная книга. Все права защищены.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} - Кулинарная книга{% endblock %}
+
+{% block content %}
+<div class="category-header">
+    <h1>{{ category.name }}</h1>
+    <p class="category-description">{{ category.description }}</p>
+</div>
+
+{% if recipes %}
+<div class="recipes-grid">
+    {% for recipe in recipes %}
+    <div class="recipe-card">
+        {% if recipe.image_url %}
+        <div class="recipe-image" style="background-image: url('{{ recipe.image_url }}');"></div>
+        {% else %}
+        <div class="recipe-image no-image">
+            <i class="fas fa-utensils"></i>
+        </div>
+        {% endif %}
+        <div class="recipe-content">
+            <h3>{{ recipe.title }}</h3>
+            <div class="recipe-meta">
+                <span><i class="far fa-clock"></i> {{ recipe.cooking_time }} мин</span>
+                <span><i class="fas fa-signal"></i> {{ recipe.difficulty }}</span>
+                <span><i class="far fa-eye"></i> {{ recipe.views }}</span>
+            </div>
+            <p class="recipe-description">{{ recipe.description[:100] }}...</p>
+            <div class="recipe-actions">
+                <a href="/recipe/{{ recipe.id }}" class="btn btn-primary btn-small">
+                    <i class="fas fa-book-open"></i> Читать
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="fas fa-info-circle"></i> В этой категории пока нет рецептов.
+</div>
+{% endif %}
+{% endblock %}

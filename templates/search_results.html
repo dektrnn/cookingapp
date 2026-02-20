@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск рецептов{% endblock %}
+
+{% block content %}
+<div class="search-header">
+    <h1>Поиск рецептов</h1>
+    {% if query %}
+    <p>Результаты поиска по запросу: "{{ query }}"</p>
+    {% endif %}
+</div>
+
+<div class="search-form-container">
+    <form action="/recipes/search" method="get" class="search-form">
+        <input type="text" name="q" value="{{ query or '' }}" placeholder="Введите название, ингредиент или описание..." class="form-control">
+        <button type="submit" class="btn btn-primary">Найти</button>
+    </form>
+</div>
+
+{% if recipes %}
+<div class="recipes-grid">
+    {% for recipe in recipes %}
+    <div class="recipe-card">
+        {% if recipe.image_url %}
+        <div class="recipe-image" style="background-image: url('{{ recipe.image_url }}');"></div>
+        {% else %}
+        <div class="recipe-image no-image">
+            <i class="fas fa-utensils"></i>
+        </div>
+        {% endif %}
+        <div class="recipe-content">
+            <h3>{{ recipe.title }}</h3>
+            <div class="recipe-meta">
+                <span><i class="far fa-clock"></i> {{ recipe.cooking_time }} мин</span>
+                <span><i class="fas fa-signal"></i> {{ recipe.difficulty }}</span>
+                <span><i class="far fa-eye"></i> {{ recipe.views }}</span>
+            </div>
+            <p class="recipe-description">{{ recipe.description[:100] }}...</p>
+            <div class="recipe-actions">
+                <a href="/recipe/{{ recipe.id }}" class="btn btn-primary btn-small">
+                    <i class="fas fa-book-open"></i> Читать
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="fas fa-info-circle"></i> Рецепты не найдены. Попробуйте изменить запрос.
+</div>
+{% endif %}
+{% endblock %}

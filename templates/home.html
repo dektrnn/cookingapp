@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Кулинарная книга{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Добро пожаловать в Кулинарную книгу</h1>
+    <p class="hero-text">Найдите вдохновение для ваших кулинарных шедевров</p>
+</div>
+
+<div class="categories-section">
+    <h2>Категории рецептов</h2>
+    <div class="categories-grid">
+        {% for category in categories %}
+        <a href="/category/{{ category.id }}" class="category-card">
+            <div class="category-icon">
+                {% if category.name == "Завтраки" %}
+                    <i class="fas fa-coffee"></i>
+                {% elif category.name == "Супы" %}
+                    <i class="fas fa-utensils"></i>
+                {% elif category.name == "Салаты" %}
+                    <i class="fas fa-leaf"></i>
+                {% elif category.name == "Горячее" %}
+                    <i class="fas fa-fire"></i>
+                {% elif category.name == "Десерты" %}
+                    <i class="fas fa-cake"></i>
+                {% elif category.name == "Выпечка" %}
+                    <i class="fas fa-bread-slice"></i>
+                {% else %}
+                    <i class="fas fa-utensil-spoon"></i>
+                {% endif %}
+            </div>
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="popular-section">
+    <h2>Популярные рецепты</h2>
+    <div class="recipes-grid">
+        {% for recipe in popular_recipes %}
+        <div class="recipe-card">
+            {% if recipe.image_url %}
+            <div class="recipe-image" style="background-image: url('{{ recipe.image_url }}');"></div>
+            {% else %}
+            <div class="recipe-image no-image">
+                <i class="fas fa-utensils"></i>
+            </div>
+            {% endif %}
+            <div class="recipe-content">
+                <h3>{{ recipe.title }}</h3>
+                <div class="recipe-meta">
+                    <span><i class="far fa-clock"></i> {{ recipe.cooking_time }} мин</span>
+                    <span><i class="fas fa-signal"></i> {{ recipe.difficulty }}</span>
+                    <span><i class="far fa-eye"></i> {{ recipe.views }}</span>
+                </div>
+                <p class="recipe-description">{{ recipe.description[:100] }}...</p>
+                <div class="recipe-actions">
+                    <a href="/recipe/{{ recipe.id }}" class="btn btn-primary btn-small">
+                        <i class="fas fa-book-open"></i> Читать
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
